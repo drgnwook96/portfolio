@@ -166,6 +166,19 @@ function kakao_maps_init() {
   });
 }
 
+/* ---------- 밝게 / 어둡게 전환 ---------- */
+const themeBtn = document.getElementById("themeToggle");
+function applyTheme(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  themeBtn.setAttribute("aria-label", mode === "dark" ? "밝은 화면으로 전환" : "어두운 화면으로 전환");
+}
+applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) { /* 저장 불가 시 이번 방문에만 적용 */ }
+});
+
 /* ---------- 내비게이션 ---------- */
 const nav = document.getElementById("nav");
 const navLinks = document.getElementById("navLinks");
