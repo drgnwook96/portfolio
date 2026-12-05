@@ -1,1 +1,9 @@
 *.pdf
+# [보안 S-03] 비밀정보·개인 파일은 저장소에 올리지 않음
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*.hwp
+*.docx

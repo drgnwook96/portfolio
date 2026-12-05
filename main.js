@@ -3,7 +3,7 @@
  * ========================================================= */
 const CONFIG = {
   contact: {
-    email: "drgn_uk@naver.com",
+    email: ["drgn_uk", "naver.com"],   // [보안 S-02] 아이디·도메인을 나눠 저장, 화면에서 합쳐 표시
     phone: "",      // 공개 웹이므로 비워두는 것을 권장
     github: "",     // 예: "https://github.com/아이디"
     linkedin: "",   // 예: "https://www.linkedin.com/in/아이디"
@@ -16,6 +16,8 @@ const CONFIG = {
     lng: 127.07655002,
   },
   // 카카오 developers 에서 발급받은 JavaScript 키 (페이지 안 지도 표시용, 없으면 길찾기 버튼만 동작)
+  // [보안 S-03] JavaScript 키는 공개되는 키이므로, 발급 시 카카오 콘솔에서
+  //             "사이트 도메인"을 drgnwook96.github.io 로 반드시 제한할 것. REST/Admin 키는 절대 넣지 말 것.
   KAKAO_JS_KEY: "",
 };
 
@@ -46,15 +48,41 @@ const CAT_LABEL = {
   valuation: "기술가치·특허",
 };
 
+/* ---------- [보안 S-05] HTML 이스케이프: 화면에 넣는 데이터는 모두 이 함수를 거침 ---------- */
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+  ));
+}
+
+/* ---------- 아이콘 (코드에 고정된 SVG, 외부 입력 아님) ---------- */
+const SVG = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
+const CAT_ICON = {
+  strategy: SVG('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3V1M21 12h2"/>'),
+  survey: SVG('<rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h3"/><circle cx="16" cy="15" r="3.5"/><path d="M18.5 17.5 21 20"/>'),
+  performance: SVG('<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/>'),
+  valuation: SVG('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+};
+const CONTACT_ICON = {
+  email: SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+  phone: SVG('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+  github: SVG('<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'),
+  linkedin: SVG('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'),
+  blog: SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+};
+
 /* ---------- 프로젝트 렌더링 + 필터 ---------- */
 const grid = document.getElementById("projectGrid");
 function renderProjects(filter = "all") {
   grid.innerHTML = PROJECTS.filter(p => filter === "all" || p.cat === filter)
     .map(p => `
-      <article class="project">
-        <span class="cat">${CAT_LABEL[p.cat]}</span>
-        <h3>${p.title}</h3>
-        <p class="client">${p.client}</p>
+      <article class="project" data-cat="${esc(p.cat)}">
+        <div class="project-head">
+          <span class="project-ic">${CAT_ICON[p.cat] || ""}</span>
+          <span class="cat">${esc(CAT_LABEL[p.cat])}</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="client">${esc(p.client)}</p>
       </article>`).join("");
 }
 renderProjects();
@@ -67,20 +95,28 @@ document.getElementById("filters").addEventListener("click", e => {
 
 /* ---------- 연락처 ---------- */
 const c = CONFIG.contact;
+// [보안 S-02] 이메일은 HTML 원문에 통째로 두지 않고 화면에서 조립 (단순 수집 봇 대응)
+const email = Array.isArray(c.email) ? c.email.join("@") : c.email;
+// [보안 S-04] 외부 링크는 https 만 허용
+const safeUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "");
 const contacts = [
-  { ic: "✉️", label: "Email", value: c.email, href: c.email && `mailto:${c.email}` },
-  { ic: "📞", label: "Phone", value: c.phone, href: c.phone && `tel:${c.phone.replace(/-/g, "")}` },
-  { ic: "💻", label: "GitHub", value: c.github, href: c.github },
-  { ic: "🔗", label: "LinkedIn", value: c.linkedin, href: c.linkedin },
-  { ic: "📝", label: "Blog", value: c.blog, href: c.blog },
+  { key: "email", label: "Email", value: email, href: email && `mailto:${email}` },
+  { key: "phone", label: "Phone", value: c.phone, href: c.phone && `tel:${c.phone.replace(/[^0-9+]/g, "")}` },
+  { key: "github", label: "GitHub", value: safeUrl(c.github), href: safeUrl(c.github), external: true },
+  { key: "linkedin", label: "LinkedIn", value: safeUrl(c.linkedin), href: safeUrl(c.linkedin), external: true },
+  { key: "blog", label: "Blog", value: safeUrl(c.blog), href: safeUrl(c.blog), external: true },
 ];
 const filled = contacts.filter(x => x.value);
 const shown = filled.length ? filled : contacts.slice(0, 3);
-document.getElementById("contactGrid").innerHTML = shown.map(x => `
-  <a class="contact-item ${x.value ? "" : "pending"}" ${x.value ? `href="${x.href}" target="_blank" rel="noopener"` : ""}>
-    <span class="ic">${x.ic}</span>
-    <span><small>${x.label}</small><b>${x.value || "추후 공개 예정"}</b></span>
-  </a>`).join("");
+document.getElementById("contactGrid").innerHTML = shown.map(x => {
+  const attrs = !x.value ? "" :
+    `href="${esc(x.href)}"` + (x.external ? ' target="_blank" rel="noopener noreferrer"' : "");
+  return `
+  <a class="contact-item ${x.value ? "" : "pending"}" ${attrs}>
+    <span class="ic">${CONTACT_ICON[x.key]}</span>
+    <span><small>${esc(x.label)}</small><b>${esc(x.value || "추후 공개 예정")}</b></span>
+  </a>`;
+}).join("");
 
 /* ---------- 찾아오는 길 (카카오 / 네이버 길찾기) ---------- */
 const loc = CONFIG.location;
@@ -126,7 +162,7 @@ function kakao_maps_init() {
     const pos = new kakao.maps.LatLng(loc.lat, loc.lng);
     const map = new kakao.maps.Map(el, { center: pos, level: 3 });
     const marker = new kakao.maps.Marker({ position: pos, map });
-    new kakao.maps.InfoWindow({ content: `<div style="padding:6px 10px;font-size:13px;color:#111">${loc.name}</div>` }).open(map, marker);
+    new kakao.maps.InfoWindow({ content: `<div style="padding:6px 10px;font-size:13px;color:#111">${esc(loc.name)}</div>` }).open(map, marker);
   });
 }
 

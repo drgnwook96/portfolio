@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- [보안 S-06] 콘텐츠 보안 정책: 허용한 출처의 스크립트·글꼴만 불러옴 (XSS·외부 코드 삽입 차단) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://dapi.kakao.com https://t1.daumcdn.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.daumcdn.net https://*.kakao.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <!-- [보안 S-07] 외부 사이트로 이동할 때 주소 정보 최소 전달 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>최용욱 포트폴리오</title>
   <meta name="description" content="현장의 데이터로 최적의 기획을 설계하는 사람, 최용욱의 포트폴리오" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -136,7 +140,10 @@
       <h2 class="section-title reveal"><span>02</span> 이런 역량을 갖고 있습니다</h2>
       <div class="skills-grid">
         <div class="skill-group reveal">
-          <h3>기획 · 전략</h3>
+          <div class="group-head">
+            <span class="group-ic g1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8 15l2.5-3 2 2 3.5-4.5"/></svg></span>
+            <h3>기획 · 전략</h3>
+          </div>
           <ul class="skill-bars">
             <li><span>중장기 전략·기본계획 수립</span><i style="--w:90%"></i></li>
             <li><span>성과분석·후속사업 기획</span><i style="--w:85%"></i></li>
@@ -146,7 +153,10 @@
           </ul>
         </div>
         <div class="skill-group reveal">
-          <h3>품질 · 제조 현장</h3>
+          <div class="group-head">
+            <span class="group-ic g2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 2 2 3.6-4"/></svg></span>
+            <h3>품질 · 제조 현장</h3>
+          </div>
           <ul class="skill-bars">
             <li><span>수입·출하·공정 검사 (IQC/OQC)</span><i style="--w:85%"></i></li>
             <li><span>계측기 검교정 (PQC)</span><i style="--w:80%"></i></li>
@@ -156,7 +166,10 @@
           </ul>
         </div>
         <div class="skill-group reveal">
-          <h3>도구 · 기타</h3>
+          <div class="group-head">
+            <span class="group-ic g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+            <h3>도구 · 기타</h3>
+          </div>
           <div class="chips">
             <span>X-Ray 검사장비 (XAVIS)</span>
             <span>3차원 측정기</span>
@@ -178,6 +191,71 @@
   <section class="section" id="experience">
     <div class="container">
       <h2 class="section-title reveal"><span>03</span> 걸어온 길</h2>
+
+      <!-- 경력 흐름 일러스트: 제조 현장 → 데이터 분석 → 정책·R&D 기획 -->
+      <div class="journey reveal" role="img" aria-label="경력 흐름: 제조 현장 품질에서 데이터 분석을 거쳐 정책·R&D 기획으로">
+        <div class="journey-step">
+          <svg class="scene" viewBox="0 0 120 96" aria-hidden="true">
+            <rect class="s-ground" x="4" y="86" width="112" height="3" rx="1.5" />
+            <path class="s-base" d="M10 86V52l18-12v12l18-12v12l18-12v46z" />
+            <rect class="s-light" x="17" y="62" width="9" height="9" rx="1.5" />
+            <rect class="s-light" x="33" y="62" width="9" height="9" rx="1.5" />
+            <rect class="s-light" x="49" y="62" width="9" height="9" rx="1.5" />
+            <rect class="s-main" x="70" y="26" width="11" height="60" rx="1.5" />
+            <circle class="s-smoke" cx="76" cy="18" r="5" />
+            <circle class="s-smoke" cx="84" cy="10" r="3.5" />
+            <rect class="s-main2" x="84" y="56" width="26" height="30" rx="2" />
+            <rect class="s-light" x="91" y="68" width="12" height="18" rx="1" />
+            <circle class="s-gear" cx="100" cy="34" r="9" />
+            <circle class="s-gear-in" cx="100" cy="34" r="3.5" />
+          </svg>
+          <b>제조 현장 · 품질</b>
+          <small>2022 – 2023 · IQC/OQC/RMA, 2차전지 설비 검수</small>
+        </div>
+        <div class="journey-arrow" aria-hidden="true">
+          <svg viewBox="0 0 60 24"><path d="M2 12h46" /><path class="head" d="m46 5 10 7-10 7z" /></svg>
+        </div>
+        <div class="journey-step">
+          <svg class="scene" viewBox="0 0 120 96" aria-hidden="true">
+            <rect class="s-main" x="14" y="12" width="88" height="60" rx="7" />
+            <rect class="s-screen" x="20" y="18" width="76" height="47" rx="3" />
+            <rect class="s-bar2" x="28" y="46" width="8" height="14" rx="1.5" />
+            <rect class="s-bar1" x="42" y="38" width="8" height="22" rx="1.5" />
+            <rect class="s-bar2" x="56" y="31" width="8" height="29" rx="1.5" />
+            <rect class="s-bar1" x="70" y="42" width="8" height="18" rx="1.5" />
+            <polyline class="s-line" points="30,38 46,30 60,23 74,30 88,22" />
+            <rect class="s-main" x="53" y="72" width="10" height="8" />
+            <rect class="s-main" x="38" y="80" width="40" height="5" rx="2.5" />
+            <circle class="s-lens" cx="96" cy="66" r="11" />
+            <path class="s-handle" d="m104 74 9 9" />
+          </svg>
+          <b>데이터 분석</b>
+          <small>불량률 분석 → 실태조사 · DB · B/C 분석</small>
+        </div>
+        <div class="journey-arrow" aria-hidden="true">
+          <svg viewBox="0 0 60 24"><path d="M2 12h46" /><path class="head" d="m46 5 10 7-10 7z" /></svg>
+        </div>
+        <div class="journey-step">
+          <svg class="scene" viewBox="0 0 120 96" aria-hidden="true">
+            <path class="s-paper" d="M24 8h46l16 16v64H24z" />
+            <path class="s-fold" d="M70 8v16h16z" />
+            <rect class="s-check-box" x="32" y="32" width="9" height="9" rx="2" />
+            <path class="s-check" d="m33.5 36.5 2.5 2.5 4-5" />
+            <rect class="s-row" x="46" y="34.5" width="30" height="4" rx="2" />
+            <rect class="s-check-box" x="32" y="48" width="9" height="9" rx="2" />
+            <path class="s-check" d="m33.5 52.5 2.5 2.5 4-5" />
+            <rect class="s-row" x="46" y="50.5" width="24" height="4" rx="2" />
+            <rect class="s-check-box" x="32" y="64" width="9" height="9" rx="2" />
+            <rect class="s-row" x="46" y="66.5" width="28" height="4" rx="2" />
+            <circle class="s-bulb" cx="96" cy="26" r="12" />
+            <rect class="s-bulb-base" x="91" y="37" width="10" height="7" rx="1.5" />
+            <path class="s-ray" d="M96 6V2M112 26h4M108 14l3-3M80 14l-3-3" />
+          </svg>
+          <b>정책 · R&amp;D 기획</b>
+          <small>2023 – 현재 · 전략 수립 · 성과분석 · 기술가치평가</small>
+        </div>
+      </div>
+
       <ol class="timeline">
         <li class="reveal">
           <div class="tl-date">2023.08 – 현재</div>
@@ -254,7 +332,7 @@
       <h2 class="section-title reveal"><span>05</span> 자격 · 수상 · 교육</h2>
       <div class="cred-grid">
         <div class="card reveal">
-          <h3>🏅 자격증</h3>
+          <h3 class="cred-head"><span class="cred-ic g1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 8 5-3 5 3-2-8"/><path d="m10 9 1.5 1.5L14.5 7.5"/></svg></span>자격증</h3>
           <ul class="list">
             <li><b>ISO 9001 심사원</b><span>UGC인증원 · 2025.01</span></li>
             <li><b>GAIQ</b><span>Google · 2023.07</span></li>
@@ -264,12 +342,12 @@
           </ul>
         </div>
         <div class="card reveal">
-          <h3>🏆 수상</h3>
+          <h3 class="cred-head"><span class="cred-ic g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9.5 17h5"/></svg></span>수상</h3>
           <ul class="list">
             <li><b>우수논문 학술제 대상</b><span>한국교통대학교 · 2021</span></li>
             <li><b>표창장</b><span>은평구청 교통행정과 · 2019</span></li>
           </ul>
-          <h3 class="mt">📚 교육</h3>
+          <h3 class="cred-head mt"><span class="cred-ic g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>교육</h3>
           <ul class="list">
             <li><b>기술사업화 TCT 인력양성과정</b><span>한국세라믹기술원 · IP, 기술가치평가, 기술마케팅, BM 방법론</span></li>
           </ul>
@@ -282,8 +360,24 @@
   <section class="section alt" id="contact">
     <div class="container">
       <h2 class="section-title reveal"><span>06</span> 연락하려면</h2>
-      <div class="contact-grid" id="contactGrid">
-        <!-- main.js 의 CONFIG.contact 값으로 채워집니다 -->
+      <div class="contact-wrap reveal">
+        <svg class="contact-ill" viewBox="0 0 240 160" role="img" aria-label="편지와 종이비행기 일러스트">
+          <circle class="ci-dot" cx="30" cy="30" r="4" />
+          <circle class="ci-dot" cx="214" cy="120" r="5" />
+          <circle class="ci-dot" cx="196" cy="140" r="3" />
+          <path class="ci-trail" d="M44 56c22-30 50-8 70-22s32-18 46-10" />
+          <rect class="ci-env" x="40" y="72" width="124" height="78" rx="9" />
+          <path class="ci-flap" d="m42 78 60 40 60-40" />
+          <path class="ci-seal" d="M96 112h12v10H96z" />
+          <path class="ci-plane" d="m154 40 74-28-26 66-20-20z" />
+          <path class="ci-plane-fold" d="m182 58 46-46-54 38z" />
+        </svg>
+        <div class="contact-body">
+          <p class="contact-lead">채용·협업·용역 문의를 환영합니다.<br />메일 한 통이면 충분합니다.</p>
+          <div class="contact-grid" id="contactGrid">
+            <!-- main.js 의 CONFIG.contact 값으로 채워집니다 -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -301,14 +395,57 @@
           </div>
         </div>
         <div class="location-info">
+          <svg class="mini-map" viewBox="0 0 220 110" role="img" aria-label="목적지 위치를 표시한 지도 일러스트">
+            <rect class="mm-bg" x="0" y="0" width="220" height="110" rx="14" />
+            <path class="mm-park" d="M14 18c20-10 46-6 52 12s-10 30-30 28-36-28-22-40z" />
+            <path class="mm-road" d="M0 78c50-6 90 6 130-8s70-26 90-24" />
+            <path class="mm-road" d="M92 0c4 30 0 70 12 110" />
+            <path class="mm-road thin" d="M150 0c-6 24 2 46-8 68" />
+            <rect class="mm-bld" x="150" y="76" width="26" height="18" rx="3" />
+            <rect class="mm-bld" x="34" y="84" width="30" height="16" rx="3" />
+            <ellipse class="mm-shadow" cx="122" cy="62" rx="10" ry="3.5" />
+            <path class="mm-pin" d="M122 60c-10-12-15-20-15-27a15 15 0 0 1 30 0c0 7-5 15-15 27z" />
+            <circle class="mm-pin-dot" cx="122" cy="33" r="5.5" />
+          </svg>
           <h3 id="placeName">장소 준비 중</h3>
           <p id="placeAddr" class="muted">주소는 추후 공개 예정입니다.</p>
           <div class="route-btns">
-            <a id="kakaoRoute" class="btn route kakao disabled" target="_blank" rel="noopener">카카오맵 길찾기</a>
-            <a id="naverRoute" class="btn route naver disabled" target="_blank" rel="noopener">네이버 지도 길찾기</a>
+            <a id="kakaoRoute" class="btn route kakao disabled" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>
+            <a id="naverRoute" class="btn route naver disabled" target="_blank" rel="noopener noreferrer">네이버 지도 길찾기</a>
           </div>
           <p class="muted small">버튼을 누르면 목적지가 입력된 길찾기 화면이 새 창으로 열립니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 보안 안내 (PRD-S) -->
+  <section class="security-strip" aria-label="이 사이트의 보안 (PRD-S)">
+    <div class="container sec-wrap reveal">
+      <svg class="sec-ill" viewBox="0 0 220 180" role="img" aria-label="방패와 자물쇠 그림">
+        <circle class="sec-glow" cx="110" cy="92" r="78" />
+        <circle class="sec-ring" cx="110" cy="92" r="64" />
+        <path class="sec-shield" d="M110 22l58 20v42c0 40-25 66-58 80-33-14-58-40-58-80V42z" />
+        <path class="sec-shield-in" d="M110 36l44 15v33c0 31-19 52-44 64-25-12-44-33-44-64V51z" />
+        <path class="sec-shackle" d="M95 92V78a15 15 0 0 1 30 0v14" />
+        <rect class="sec-lock" x="86" y="90" width="48" height="38" rx="7" />
+        <circle class="sec-key" cx="110" cy="105" r="5" />
+        <rect class="sec-key" x="108" y="106" width="4" height="12" rx="2" />
+        <g class="sec-check"><circle cx="160" cy="138" r="16" /><path d="M152 138l6 6 11-12" /></g>
+        <g class="sec-spark"><path d="M30 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" /><path d="M188 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" /></g>
+      </svg>
+      <div class="sec-body">
+        <p class="sec-tag">PRD-S · Security</p>
+        <h3>이 사이트는 이렇게 안전하게 운영됩니다</h3>
+        <p class="muted">로그인·입력폼이 없는 정적 사이트이지만, 개인 정보를 공개하는 만큼 아래 보안 원칙을 적용했습니다.</p>
+        <ul class="sec-badges">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>HTTPS 암호화</b><small>S-01</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><path d="M4 4l16 16" /></svg><span><b>개인정보 최소 공개</b><small>S-02</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M17 6l3 3M15 8l2 2" /></svg><span><b>비밀정보 무저장</b><small>S-03</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg><span><b>안전한 외부 링크</b><small>S-04</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /><path d="M14 4l-4 16" /></svg><span><b>악성 스크립트 차단</b><small>S-05 · S-06</small></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg><span><b>접속 정보 보호</b><small>S-07</small></span></li>
+        </ul>
       </div>
     </div>
   </section>
